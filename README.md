@@ -1,50 +1,70 @@
 # Active Directory Home Lab
 
-**Windows Server | Active Directory | DNS | DHCP | Group Policy | Proxmox**
+## Objective
 
-## Overview
-Designed and deployed a virtualized Windows Server environment using Proxmox to simulate an enterprise Active Directory network.
+The Active Directory Home Lab project aims to build a virtualized Windows enterprise environment using Proxmox, Windows Server 2025, and Windows 11 Pro. The primary focus is to configure and manage Active Directory Domain Services (AD DS), DNS, DHCP, and Group Policy while connecting Windows client machines to a domain.
 
-Configured centralized user management, network services, domain-joined workstations, and Group Policy security controls.
+This project is designed to provide hands-on experience with Windows domain administration, user and computer management, network services, and basic enterprise security.
 
-## Technologies
-- Proxmox VE
-- Windows Server 2025
-- Windows 11 Pro
-- Active Directory Domain Services (AD DS)
-- DNS & DHCP
-- Group Policy (GPO)
-- PowerShell
+### Skills Learned
 
-## Lab Architecture
+- Understanding of Active Directory Domain Services and domain management.
+- Creating and managing users, groups, and Organizational Units (OUs).
+- Configuring DNS and DHCP for a Windows domain environment.
+- Joining Windows client machines to an Active Directory domain.
+- Creating and applying Group Policy Objects (GPOs).
+- Using PowerShell to automate administrative and validation tasks.
+- Troubleshooting domain, DNS, and network connectivity issues.
 
-| Component | Configuration |
-|---|---|
-| Domain Controller | DC01 |
-| Domain | corp.local |
-| DNS | 192.168.10.10 |
-| DHCP | 192.168.10.100–200 |
-| Workstations | CLIENT01, CLIENT02 |
-| Network | 192.168.10.0/24 |
+### Tools Used
 
-## Key Implementations
-- Deployed and promoted a Windows Server domain controller.
-- Configured Active Directory, DNS, and DHCP services.
-- Created organizational units, domain users, and security groups.
-- Joined Windows workstations to the domain.
-- Implemented GPOs for password policies, workstation hardening, and user restrictions.
-- Validated domain authentication, DNS resolution, DHCP assignment, and GPO application.
+- **Proxmox VE** – Virtualization platform for hosting lab machines.
+- **Windows Server 2025** – Domain controller and network services.
+- **Windows 11 Pro** – Domain-joined client machines.
+- **Active Directory Users and Computers** – User, group, and computer management.
+- **DNS Manager** – DNS configuration and record management.
+- **DHCP Manager** – IP address scope configuration.
+- **Group Policy Management** – Centralized security and workstation policies.
+- **PowerShell** – Administration, automation, and validation.
 
-## Validation
-Used PowerShell and Windows administration tools to verify:
-- Domain controller health (`dcdiag`)
-- DNS resolution (`nslookup`)
-- DHCP configuration and leases
-- Domain authentication
-- Applied Group Policies (`gpresult /r`)
+## Steps
 
-## Skills Demonstrated
-Windows Server Administration · Active Directory · Identity Management · DNS/DHCP · Group Policy · PowerShell · Virtualization · Troubleshooting
+### 1. Virtual Lab Setup
 
-## Project Status
-**In Progress** — Implementation documentation, configuration screenshots, and validation results will be added as the lab is completed.
+Create an isolated virtual network in Proxmox and deploy the Windows Server 2025 and Windows 11 Pro virtual machines.
+
+*Ref 1: Proxmox dashboard showing the virtual machines used in the lab.*
+
+### 2. Active Directory Configuration
+
+Install Active Directory Domain Services and promote the Windows Server machine to a domain controller. Create the planned domain, `corp.local`, and organize users and computers into Organizational Units.
+
+*Ref 2: Active Directory Users and Computers showing the domain structure, users, and Organizational Units.*
+
+### 3. DNS and DHCP Configuration
+
+Configure DNS for domain name resolution and DHCP to automatically assign IP addresses to client machines on the isolated lab network.
+
+*Ref 3: DNS and DHCP Manager showing the configured records and address scope.*
+
+### 4. Domain-Join Client Machines
+
+Connect the Windows 11 Pro client machines to the Active Directory domain and verify that they appear in Active Directory.
+
+*Ref 4: Windows 11 workstation showing successful domain membership.*
+
+### 5. Group Policy Configuration
+
+Create and test Group Policy Objects to apply centralized settings, such as password policies, account lockout settings, screen lock requirements, and workstation restrictions.
+
+*Ref 5: Group Policy Management showing the configured policies and their scope.*
+
+### 6. Testing and Validation
+
+Use PowerShell and Windows administrative tools to verify domain connectivity, DNS resolution, client configuration, and Group Policy application.
+
+*Ref 6: PowerShell or command prompt showing domain and Group Policy validation results.*
+
+---
+
+**Note:** Screenshots will be added as each project phase is completed. The descriptions above are planned evidence, not claims that the configurations have already been completed.
